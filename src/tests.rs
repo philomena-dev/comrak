@@ -52,6 +52,7 @@ mod plugins;
 mod raw;
 mod reference_limit;
 mod regressions;
+mod replacements;
 mod rewriter;
 #[cfg(feature = "serde")]
 mod serde;
