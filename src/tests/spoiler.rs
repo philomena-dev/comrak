@@ -87,3 +87,16 @@ fn spoiler_is_not_flanking() {
         "<p><span class=\"spoiler\"> test </span>test</p>\n"
     );
 }
+
+#[test]
+fn spoiler_autolink() {
+    html_opts!(
+        [extension.spoiler, extension.autolink],
+        "||https://example.com||",
+        concat!(
+            "<p><span class=\"spoiler\">",
+            "<a href=\"https://example.com\">https://example.com</a>",
+            "</span></p>\n"
+        )
+    );
+}
