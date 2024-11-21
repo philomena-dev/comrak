@@ -92,6 +92,19 @@ fn spoiler_is_not_flanking() {
 }
 
 #[test]
+fn spoiler_autolink() {
+    html_opts!(
+        [extension.spoiler, extension.autolink],
+        "||https://example.com||",
+        concat!(
+            "<p><span class=\"spoiler\">",
+            "<a href=\"https://example.com\">https://example.com</a>",
+            "</span></p>\n"
+        )
+    );
+}
+
+#[test]
 fn escaped_tag_delimiters_are_collected_as_text() {
     let arena = Arena::new();
     let mut options = Options::default();
