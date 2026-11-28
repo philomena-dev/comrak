@@ -416,7 +416,7 @@ fn is_valid_hostchar(ch: char) -> bool {
     !(ch.is_whitespace() || ch.is_punctuation() || ch.is_symbol())
 }
 
-const LINK_END_ASSORTMENT: [bool; 256] = character_set!(b"?!.,:*~'\"");
+const LINK_END_ASSORTMENT: [bool; 256] = character_set!(b"|?!.,:*~'\"");
 
 fn autolink_delim(data: &str, mut link_end: usize, relaxed_autolinks: bool) -> usize {
     // \u{2069} (Pop Directional Isolate)
